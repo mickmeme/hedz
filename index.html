@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hedz — Matt Furie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:   #ff3a8c;
+      --orange: #ff7d00;
+      --yellow: #ffd000;
+      --green:  #00c94a;
+      --blue:   #0094ff;
+      --purple: #b400ff;
+    }
+
+    body {
+      background-color: #fff8ee;
+      background-image: radial-gradient(circle, #f0dbb0 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      font-family: 'Fredoka One', cursive;
+      color: #2d1b4e;
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────────── */
+    header {
+      text-align: center;
+      padding: 3rem 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        #ff3a8c22 0%, #ff7d0022 17%, #ffd00022 33%,
+        #00c94a22 50%, #0094ff22 67%, #b400ff22 83%, #ff3a8c22 100%);
+      pointer-events: none;
+    }
+
+    .header-deco {
+      font-size: 2rem;
+      letter-spacing: 0.5rem;
+      margin-bottom: 0.5rem;
+      display: block;
+      line-height: 1;
+    }
+
+    h1 {
+      font-family: 'Luckiest Guy', cursive;
+      font-size: clamp(4rem, 14vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 0.08em;
+      color: #fff;
+      -webkit-text-stroke: 3px #2d1b4e;
+      text-shadow:
+        5px  5px 0 var(--pink),
+        10px 10px 0 var(--orange),
+        15px 15px 0 var(--yellow),
+        20px 20px 0 var(--green);
+      position: relative;
+    }
+
+    .subtitle {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: #2d1b4e;
+      margin-top: 1.5rem;
+      background: #fff;
+      display: inline-block;
+      padding: 0.4rem 1.4rem;
+      border-radius: 999px;
+      border: 3px solid #2d1b4e;
+      box-shadow: 3px 3px 0 #2d1b4e;
+      position: relative;
+    }
+
+    /* ── Controls ───────────────────────────────────── */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      flex-wrap: wrap;
+      border-top: 4px solid #2d1b4e;
+      border-bottom: 4px solid #2d1b4e;
+      background: #fff;
+    }
+
+    #search {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      background: #fff8ee;
+      border: 3px solid #2d1b4e;
+      border-radius: 999px;
+      color: #2d1b4e;
+      padding: 0.45rem 1.2rem;
+      width: 280px;
+      outline: none;
+      box-shadow: 3px 3px 0 var(--pink);
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    #search:focus {
+      box-shadow: 3px 3px 0 var(--purple);
+      border-color: var(--purple);
+    }
+
+    #search::placeholder { color: #b8a8c8; }
+
+    #count {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      margin-left: auto;
+      background: var(--yellow);
+      color: #2d1b4e;
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      border: 3px solid #2d1b4e;
+      box-shadow: 2px 2px 0 #2d1b4e;
+    }
+
+    #sale-btn {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      cursor: pointer;
+      background: #fff8ee;
+      color: #2d1b4e;
+      padding: 0.45rem 1.2rem;
+      border-radius: 999px;
+      border: 3px solid #2d1b4e;
+      box-shadow: 3px 3px 0 var(--green);
+      transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+    }
+    #sale-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--green);
+    }
+    #sale-btn.active {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 3px 3px 0 #2d1b4e;
+    }
+
+    #listing-status {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.85rem;
+      color: #888;
+      font-style: italic;
+    }
+
+    /* ── Grid ───────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1.25rem;
+      padding: 2rem;
+    }
+
+    /* ── Cards ──────────────────────────────────────── */
+    .card {
+      background: #fff;
+      border: 4px solid #2d1b4e;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 5px 5px 0 #2d1b4e;
+    }
+
+    .card:hover {
+      transform: translate(-3px, -3px) rotate(-1.5deg);
+      box-shadow: 8px 8px 0 var(--card-color, #2d1b4e);
+    }
+
+    .card:active {
+      transform: translate(1px, 1px);
+      box-shadow: 3px 3px 0 #2d1b4e;
+    }
+
+    /* Cycling border-top accent colors */
+    .card:nth-child(6n+1) { --card-color: var(--pink);   border-top: 8px solid var(--pink);   }
+    .card:nth-child(6n+2) { --card-color: var(--orange); border-top: 8px solid var(--orange); }
+    .card:nth-child(6n+3) { --card-color: var(--yellow); border-top: 8px solid var(--yellow); }
+    .card:nth-child(6n+4) { --card-color: var(--green);  border-top: 8px solid var(--green);  }
+    .card:nth-child(6n+5) { --card-color: var(--blue);   border-top: 8px solid var(--blue);   }
+    .card:nth-child(6n+0) { --card-color: var(--purple); border-top: 8px solid var(--purple); }
+
+    .img-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      background: #f5eede;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .card img.loaded { opacity: 1; }
+    .card img.error  { display: none; }
+
+    .card-skeleton {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, #f5eede 30%, #ffe8c0 50%, #f5eede 70%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    .card img.loaded ~ .card-skeleton,
+    .card img.error  ~ .card-skeleton { display: none; }
+
+    .card-img-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f5eede, #ffe8c0);
+      font-family: 'Luckiest Guy', cursive;
+      font-size: 2rem;
+      color: #c0a070;
+    }
+    .card img.error ~ .card-skeleton ~ .card-img-fallback,
+    .card img.error ~ .card-img-fallback { display: flex; }
+
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(45, 27, 78, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      font-family: 'Luckiest Guy', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+
+    .card:hover .card-overlay { opacity: 1; }
+
+    .card-info {
+      padding: 0.6rem 0.85rem 0.85rem;
+    }
+
+    .token-id {
+      font-size: 0.75rem;
+      color: #9980b8;
+      letter-spacing: 0.05em;
+    }
+
+    .token-name {
+      font-size: 0.92rem;
+      color: #2d1b4e;
+      margin-top: 0.15rem;
+      line-height: 1.3;
+      min-height: 1.3em;
+    }
+
+    .token-name.loading { color: #ccc; }
+
+    .card.hidden { display: none; }
+
+    /* ── Listing badge ──────────────────────────────── */
+    .listing-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: #fff;
+      color: #2d1b4e;
+      border-radius: 999px;
+      padding: 3px 10px 3px 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.78rem;
+      border: 2px solid #2d1b4e;
+      box-shadow: 2px 2px 0 #2d1b4e;
+      pointer-events: none;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    .mkt-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #eee;
+      flex-shrink: 0;
+    }
+
+    .card.listed { outline: 3px solid var(--green); outline-offset: -3px; }
+
+    /* ── No results ─────────────────────────────────── */
+    #no-results {
+      display: none;
+      padding: 4rem 2rem;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    #no-results p {
+      font-family: 'Luckiest Guy', cursive;
+      font-size: 2rem;
+      color: var(--pink);
+      -webkit-text-stroke: 2px #2d1b4e;
+      text-shadow: 3px 3px 0 #2d1b4e;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Footer ─────────────────────────────────────── */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      border-top: 4px solid #2d1b4e;
+      background: #fff;
+    }
+
+    footer a {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: #2d1b4e;
+      text-decoration: none;
+      background: var(--yellow);
+      padding: 0.35rem 1.1rem;
+      border: 3px solid #2d1b4e;
+      border-radius: 999px;
+      margin: 0 0.3rem;
+      box-shadow: 3px 3px 0 #2d1b4e;
+      display: inline-block;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    footer a:nth-child(2) { background: var(--blue); color: #fff; }
+
+    footer a:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #2d1b4e;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>HEDZ</h1>
+  <p class="subtitle">1,000 hand-drawn originals by Matt Furie &nbsp;·&nbsp; Ethereum</p>
+</header>
+
+<div class="controls">
+  <input type="search" id="search" placeholder="🔍  Search by name or #ID…" autocomplete="off">
+  <button id="sale-btn">🏷️ For Sale</button>
+  <span id="listing-status"></span>
+  <span id="count"></span>
+</div>
+
+<div class="grid" id="grid">
+  <div id="no-results"><p>NOTHING HERE!</p></div>
+</div>
+
+<footer>
+  <a href="https://etherscan.io/token/0xefed2a58cc6a5b81f9158b231847f005cf086c01" target="_blank">Contract ↗</a>
+  <a href="https://opensea.io/collection/hedz-by-matt-furie" target="_blank">OpenSea ↗</a>
+</footer>
+
+<script>
+  const TOTAL    = 1000;
+  const CONTRACT = '0xefed2a58cc6a5b81f9158b231847f005cf086c01';
+  const IMG_BASE = `https://storage.googleapis.com/nftimagebucket/tokens/${CONTRACT}/preview`;
+  const RARIBLE_IMG = 'https://ipfs.raribleuserdata.com/ipfs/QmYWCvTFGwdPJu8siEeh5wkmjiFEka7Vz4NqQzJudLagrm';
+
+  function nameToSlug(name) {
+    return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  // Run update_listings.py to refresh this data
+  const LISTINGS = {};
+
+  // All 1,000 names sourced from Rarible — index 0 unused, index i = token i
+  const NAMES = ["","Insectoid Slurper","Cloud Chuckler","Lil Eater","Mellow Man","Grey Artichoke","Shadecreeper Darkhood","Nightmare Mick","Purple People Eater","Witchwoman Eyeshadow","Grow Glower","Snowmonkey Alien","Frogspirit Rainbow","Matt Furie","Shroom Lashes","Speedy","Flyface Buzzboy","Vomit-smile Snake-dragon","Demonlicker Orange","Lucky Dragon","Cowboy","Muffet Mouth","Pink Eye Demon","Frogskullator","Orange Goo","Seer","Grit-face Elephant Man","Neon Stryper","Dino-bird","Hand-face Pinkieskull","Glorf Pinkie","Sprangy Danglebrother","Judas Frogger","Lil Snowy","Hippo","Bloop Furpal","Tongue Scraper","Wombear","Swirly Worm Orange","Scream-hoodie Shyguy Greenie","Garfink Spikemouth","Snakewoman Dark","Pigface Spacecase","Homebake Demon Brown","Slime-cream Cone","Orange Meanie","Pardon Greenbeak","Smilefaced Furball","Sliderboy","Big Tree","Chiller Gator Brown","Ratface","Deathhead Teethgrinder","Eyebulge Skullsmile","Topknot Wood-demon","Ape-man Red","Murder Demon","Rockdweller","Bubblefish Ravebubbbleboy","Yellow Calx","Puffmagic Dragon","Yogi Earhead","Peaceface","Soft Red Tinklelips","Fathat Lizardo","Zlurp Slurper","Catwizard Wisdomfur","Pinkeye Darkdoggo","Turtle Farter","Lil Snake","Gerbil","Reptile Dealer","Toothy Wizard Greentooth","Dogface Smiledaddy","Allears Goblin Pink","Popeye Snailtrail","Furface Knob Gobbler","Autumn Grinkle","Sharptooth Goblinhoodie","Pigfucker","Red Cobrasnake Acidlick","Long Snooter","Jesse","Bar Bar Jinx","Blue Duck Hat-head","Nice Birdbrain","Big Tom","Bird-brain Tripper","Rainbow Blastoid","Babyboy Furry","Freakface Nosegoblin","Grabberhead","Purple Sauce","Halfshell Boner","Slitherbuddy","Birdface Screamer","Pout-pout Doggy Dog","Woeful Orange Alien","One-eyed Bluebrain","Pooping Frog","St Anger","Cobra","Lizard Googleyes","One Eye Wobatoid","Greenfire Glower","Tablick Honksnooter","Sadboy Glumpy Boy","Blue-billed Puss","Purple Snakestarker","Dragonface Orange","Ducky Ratail","Funguy Penishat","Byebye Hoodieface","Purple Catfuck","Amphibious Purp","Christian Deathhead","Worm Dancer","Reptile Hoodlizard","Dino Bushdragon","Strong Goblin","Gonad","Clownfucker","Egghead Cracker","Space-skull Face","Laughing Ogre","Acid Frog","Vamprelladelica","Toofy Bratpacker","Gorilla","Stumper Hollow","Go-doggy","Sneaky Monkey","Blonde Toadeater","Stache-snoogle","Cataiyana","Acid Facewasher","Tube Feeder","Snootgoblin Green","Doomdemon Yellow","Purple Troll","Old Bluebeard","Flurple","Dumbo Gumbo","Humble Furry","Faceface Gobbler","Insectoid Purple","Smoke","Yella Cutie","Longhair Partyskull Red","Brain-boy","Crow","Longlip Maneater","Goomper","Darkness Awaiter","Bomb-o","Worrybug","Nu-tongue Dogwhisperer","Sad Doggette","Geekfrog Greenhood","Falconer","Grimmy Bronhood","Pink Cow","Dogcatbat","Sweaty Fatbird","Snoutlips Wetpurple","Giraffe","Tank","Rackem Ralph","Shadyveins","Sand Lizardman","Shiverskull Matey","Acid-vulva Eyez Jr","Brownhood Replileface","Mushroom Peckerhead","Hotlips Froglady","Gnome","Slammer","Dik-dik","Double-mouth Skully","Sadpiglet Forcefield","Zipper","Gloob","Mother","Endguy Guy","Zooter","Party Vamp Tramp","Creamdog","Bat","Alien Assbeater","Zingo","Shitfrog","Redfrog Skellytrap","Blue Bigbird Wodereyez","Bubblethroat Froggo","Fuckboy","Buzzball","Bagface Hollerboy","Half-drunk Hafling","Bubbaghost Orange","Piss Demon","Sadfroggo Baller","Heart-eyed Furry","Wlarus Hoodie","Green Dark Hood","Squirrelnut Zipper","Stonecold Toothface","Pac-hat","Pinkpartyfrog Yellowhood","Shady Partywolf","Greeter","Pupface Wizard","Rock Crusher","Mallard","Dogfox","Owldude Adventurer","Green Feelerteeth","Red Anger Demon","Laser-eyez","Angry Mouthgroomer Blue","Pocky Rocky","Sabbath Gas Huffer","Fairyboy","Noeyes Raverelf","Orange Blobface","Hat-trick Greenbeak","Zonked Piggy","Frogscreamer","Zurple","Bigmouth Slimesmile","Batfaced Flyboy","Honktails","Red Turtle Fucker","Green Pumpkinface","Helmut Hellskull Warlord","Haircut Froggo","Shady Seagreen","Stryker","Probiscus Monkey","Suckerface Hippie","Treeman","Clean Monkey","Noodlenose Whitey","Treemon","Doggensnout Skeptic","Rainbow-brain Mutazoid","Bug","Tentacleface Purple","Mr Crow","Drippy Ghost","Bluebirdy Ballface","Smile-hair","Daddy Daughter Greys","Snoutnose Earflapper Green","Ghostface Killa","Shroom Cutie","Pig","Glooper","Dr Crackhead","Pinkmask Burglar","Wigglenose Blue","Red Bird Redemption","Doublemouth Demon","Cobrasnake Greenlick","Starry Eyed Furfucker","Yellow Spirit Hoodie","Owly","Bubblefrog Nerd","Snakeperson","Snarfy Blue","Brown Bear","Frownface Turtleboy","Demonspirit Redgrey","Oneeyed Slimeboy","Man-e-face Elephant","Pignose Yummy Dummy","Mckreuger Michaelhead","Smiley Furface Fuck","Grit Goblin Red","Old Monkey","Tri-peckers","Mogwai Furbo","Retired Rambo-ape","Blue Gator Glow Eyez","Black Hood Flysucker","Ghostface Furry Hood","Negative Creeper Blue","Unihorn","Fried Guy","Kong Ding Dong","Double-mask Bucky","Big-ear Frogger","Sickle-hedman","Waggleface Brown","Foxula","Noodleface Red","Punk Dog Fuck","Batoga Greenhood","Nightshade Smoker","Goldenboy Warrior","Truegrit Reptillian","Mouthless Lava-monster","Beaster","Content Greenie","Tubenose Holecutter","Ogre","Pengolin","Dogface Ski-boi","Noser Pinky","Bot","Sickie-boy","Birdface Hoodbird","Acidburn Hottie","White Mouse","Zoink Noid-sampler","Brother Reddragon","She-forest Green","Spaceball Beefeater","Yumpette","Cycloptic Monsterface","Starky Bloogle-star","Skinnyfreak Screamer","Goof-eyed Killa","Meanface Treekazoid","Maestra Piggy","Snakescreamer","Gaynerd Alien","Dogface Smiler","Dragonface Wonderman","Laff-master","Boo Hoober Bloober","Dogdragon Earwaver","Dinoshades Greenie","Slack Stallion","Crystal Blue Persuasion","Chompsky","Penguin","Grinkle-teeth","Snarfboy Noodlenose","Blue Skull-goo Tear","El T Mustachio","Extralips Noidboy","Badtaste Tastemaker","Goblin Cock-head","Angry Dragonboy Z","Dogfrog","Already Chewed Gum","Mullethead Purple","Blockyboy","Blondie Pinker","Toothless Turtlesmiler","Secret Lizard Hood","Hooter","Catsnacker","Leather Daddy","Goatman Brown","Bogart Closetalker","Grape Daddy","Gritty Goblin-stomper","Greenskull Redhoodie","Lil Flushie","Conehead Brown","Cute Lil Bluebird","Turtlehead Popper","Gnomebody","Color Taster","Jelly-head Weedbeard","Spiker","Space Goblin","Tube Plooper","Trigore Beastfucker","Cutnose Speedbender Yellow","Green Worm Cutie","Flyface Supersucker","Earface Partyboy","Wolfboy Furry","Noseworthy","Doggystyler","Pamper Piggy","Nerfherder Cyberpunk","Burning Sweetie Doubletwins","Cloud","Bitewing Nite-flapper","Bloomsmile","Rainbow Mandrill","Pecky","Crabface Fishclipper","Alien Creepazoid","Mutanteyes Furface","Purple Flurple","Sad Plonker","Hathead Turtle Turdboy","Twink Goldenboy","King Gorlax","Skullgoblin","Doom Furry","Bumblehead Pokey","Shadowcat Grey","Pizzaguy","Lizardman Grey","Sadfuckboy","Panda Express","Pure Evil","Pinkgoo Moaner","Goof-eyed Quacker","Snoutnose Partyslut","Purple Frog Smileboy","Goblin Dealer Brown Acid","Cracked Eagleboy","Green Drain-brain","Owlien","Pufftail Purpette","Grimtooth Gladiator","Dip Clipper","Hairface Chiller","Orange Hippie Duck Fuck","Tree Frog","Papa Daddy","Furry Frown Fucker","Mom Alien","Woolly Mannoth","Tacohead","Midstate Vulture","Cap-trickster","Batman Man","Peeper","Catman Adventurer","Sprangy Dangler","Unzipped Frogface Garbage","White Tiger","Garden Goblin Gurple","Fire-hood Flamedaddy","Helliphant","Cutiepie Snarfer","Gaunt Goblin Metalhead","Fighter Man","Duckbilled Snagglepuss","Elfcreep","Leafhair Pineboy","Rockdweller Sandgoblin","Cicada Summerfriend","Shroomnoodle","Pink Hood Froglicker","Probe-nose","Greeneye Chomper Brown","Maui Wowwee","Surprise Worm","Brown Bunny Babygirl","Zargnatron","Flowerbeard","Orange Retillian Blood-sucker","Snub-nose Blue Goblin","Green Peen","Stoney Snaeface","Furry Popper","Darkwater Cutter Purple","Flubbler","Wingding","Gorf","No-mouth Furboy","Lil Bloomer","Earflap Furrizoid","Freaky Frog","Red Dragon-pierced","Lickbuddy","Purple Cyber-gator","Fuddle Worm","Brown Bunny Dancer","Freak Style","Bulge-eye Dragonoid","Doglick Shaggy White","Tinbeaked Zinger","Orange Crab-face","Dragon Smoker","Tucan","Batface Swidler","Wolfmother","Trash","Wetbloom Dustywilt","She-bird","Crystal Eyed Wormy","Catdog","Bluewitch Redhoodie","Bearded Dragon Red","Miracle","Snake-a-pede","Snaileyes Stoner","Skully Shyguy Blackhood","Richbird Niceguy","Droopy-dragon-doggie","Thinkingman Jogger Furry","Egg","Froggy Cutie Purp","Toothyface Warrior","Bushcat","Plink","Catboy Brown","Furface Flappyboy","Frenchie Frogbreath","Red Pit-snark","Blue Muffy","Cutie Pecka-lecka","Bluebat Angryface","Goofeyed Greyby","Mouth Screamer","Yellow Dripper","Horny Frog","Paradise Bird","Chu-biter","Elephantseal Man","Elephant","Pink Goo","Pinko","Kid Koala","Snorkblower","Furboy Smirky","Dumbo Predator","Albino Gator-licker","Snardler Wormfriend","Disco Eggplant","Blue Gal Blood-tear","Rainboy Lost Sauce","Broken-horn Frogazoid","Lobe Licker","Blobflesh Greentongue","Battle Ax","Water Deer","Gloop Slooper","Swoophair Blue Gumbo","Slow-grower Filterface","Goofball Bat","Smegma-dyte","Aardvelma","Egghead Reptile Green","Fishface D-head","Demon Dogtooth","Shroom Ticler From Hell","Leo","Sunshine Shiteater","Goofy Batboy","Aligator Smiley","Goblinlicker","Rainbowbrained Cloudboy","Fried Guy Green","Green Giant","Aliravergator","Nude Rat Girl","Sad Babyboy Shroom","Dodge-daddy Fastfrog","Green Haired Reptilian Babe","Ghostbabe","Wormy Squirm","Goblinsmile Green","Gleeth Sneaker","Brown Beastmaster","Floppy Copy","Vineface Brownhoodie","Slimeball Scumdripper","Floglicker Blue","Kangaroo","Wiggletooth Chum","Zoinker","Cheeter","New Guy","Ravejoker","Zlink Wonderlizard","Many-eyed Wizard","Clownboy","Metalhead Wastoid","Mama Shroom","Snout-nose Breakdancer","Orange Sadfrogger","Groggo","Salamander","Nightowl Chuckler","Lickboy Bottomdweller","Grumpy Goon","Cyborg Frogfucker","Treeboy Leaf-earring","Egg-sniffer","Elemental Gentleman","Sad Blue Worm","Plippy","Sunset Cyborg","Goof-eyed Alien Joker","Greengal Pinklipz","Drippy Brown","Cousin Forcefield Piggy","Acid Toad","Spirit Zoink","Lil Skelly","Pink Drankion","Dogsmile Demon","Flitter","Babyface Slimsnout","Rainbow Zombie Pure Acid Hell","Dungeon Slimelord","Jack-o Greenquack","Goblinskull Green","Double Demon Dudes","Blue Moutheyez Bloodsucker","Lil Boy","Seal","Mystery","Birdo","Bat-eared Goth","Goof Shroom","Jackass","Buzzy Boy","Orange Frown Furry","Goatface","Rhino","Alien Smoker Toker","Dogface Fryer","Melonhead","Owl-hooded Farter","Sadbunny Green Hoodie","Darkness 2","Longhair Skull Fuckboy","Smokey Wartooth","Twoface Bluegirl","Purple Honkler","Mole","Stumpy Green-glow","O-face Eggeater","Fottie","Ram","Redskull Blondie","Magentaworm","Angry Monkey","Blueskull Blinkyhood","Purple Houndsniffer","Shitbug","Gonad The Red","Darkeye Flurfer","Honky Friend","Litefur Pink Oozer","Birdrider","Comfy Bakka","Foxy","Bad Bunny","Spirit Soul Rainbow","Ant Snarfer","Blue Dragonian","Pink Raisin","Purple Urple","Upside-down Scream-hoodie","Spaceface Partyhog","Hottie Froggie","Tentacle Tweeker","Yellow Dimple-pricker","Doubleface Blue","Siggy","Lamb Of God","Crybaby Homer","Blue Mean Snoid","Dark Wolf","Butthead","Onetooth Shroom","Hoot-tooter","Sadfroggy Froggo","Sharp-tooth Pinkie","Wizard Redbeard Fellow","Fleshpeeler","Natty Predator Red","The Receiver","Capybara","Hill","Furball Jammer","Doglicker","Tree Spirt No Eyes","Dogworm Purple","Blue Toady","Flamingo","Smiler Hoodtoad","Poker Boy","Faceface","Orange Crusher","Sloink","Longneck Browndog","Blonde Toothy Screamer","Green Hood Wizard","Lil Frog","Space Snarfer","Three-eyes Lizardhooder","Pink Melterman","Baby Batboy Jr","Goofbird Frydaddy","Fruitbat","Zilly","Hawk","Lava Daddy","Purple Maskwearer","Ancient Bogberry","Vulkan Shame Cutie","Bird Gerbler","Foureyes Stache-nibbler","Snarfdragon Greyscale","Ms Pac-goo","Big Ears Chomper","Gator","Yellow Melter Mute","Snifler Greenie","Birdfucker","Goldengoodboy","Bootleg Samuraifrog","Octo-space Demon","Florf","Mouth-birther","Pinkie","Furnine","Moaner Melter Slime","Walrus","Chomplicker Purple","Smileeyes Cactushead","Bossky","Bluehair Sweetie","Droopyfrog Orange","Green Frownybear","Bighorn Reddragon","Brain-puffer","Noodlenose No-eyes","Purple Buffalo","Funnyboy","Nightmare Bear","Dragsula","Cathooded Wormsmuggler","Dark Lizard Hellion","Furface Longtounge","Batwing Daddy","Motorbunny","Nightmare Hairgirl","Gothdaddy Redlips","Grit Grifter","Shadowtooth","Fancy Cat","Frogworm Green","Lil Vomit","Ear-perker","Coolguy Partycheeks","Smileface Dripper Blue","Rainbow Good Luck Frog","Hairflip Frogmama","Soft Frog","Big-eye Plarfer","Horny Demon Green","Fundragon Purple","Nibbler Dipshit","Yellow Goo","Acid-vulva Eyez","Hoggle","Big Braniac Spacefucker","Hedgehog","Sweetsmiler Partyman","Flo-rida Danglehead","Snonic Nosebleeder","Blue Monkey","Squirrel","Fleshgator","Screamfrog","Hardshell Hotrock","Electrogle","Frogfrown Brown","Mulletwolf","Oneeye Pirate Greenie","Sandwhichface","Seabird","Horn Toad Froglizard","Polar Bear","Seamonkey Seaslug","Grey Blob Winner","Halloween Cat","Cloudy-eyes Elf","Blue Frogface","Yellow Angryvillan","Birddog Smoker","Coolguy Quackshit","Snuff Snarfler Beanie","Orange Pinkycat","Zip","Shocking Pinkworm","Flowergirl","Ape","Iguanadon","Spaceface Bubbledemon","Heart-throb","Kraftkat","Workout Mix Furry","Rainbowheaded Foyreyed Furboy","Blue Anteater Gal","Lord Shroomba","Capn Wormfucker","Blue Man Skull","Ugly Coyote","Ice Cream Dreamer","Ratdog Beanie","Greasy Wiener","Green Cockroach Fucker","Chainbrain","Hollywood Ham-dragon","Shitworm Red","Sir Cutie","Kissy Rex","Chickeneyes","Spunky Monkey","Blackhat Cacklebird","Shyguy Screamer","Stressmonster","Forcefield Stumper","Grin Gator Greenie","Owly Alien Eyemaster","Thomas","Battlefrog Boy","Winged Hugger Brown","Monsterkiller Brown","Baybear","Partydino Red","Ziggy Elfdust","Wildcat","Snoozer","Rainbow Pyramid Schemer","Ghost Runner","Lil Shroomie","Gorf Listener","Towerbuster","Old Roothead","Third Eye Not Blind","Dark Salamander","Lil Puff Shroomer","Gold Chain Hoodie Shyguy","Wolfsmile","Smileworm Blue","Surf-clops","Necro-soldier","Ostrich","Alien Wizardspaceman","Plantface Blue Hoodie","Green Fur-face","Goo-time Snooter","Globby Glob","Graspmaster Demonhand","Sweet Red Reptile Smile","Malice Wunderkind","Yellowboy","Beasted Bloodfeaster","Rockman","Fishface Blooper","Rainbow Gloop Tickler","Mind Body Messanger","Q-buddy","Bigburple Hairycheeks","Sharptooth Earflapper","Horny Nerd","Red Dragonian","Jerrold","Cancelman","Sadmonkey","Lizardman","Lil Baby Bug","Cackle Hippie Bird","Bobcat","Pink Keeper","Goompy Greenman","Camel","Sweet Snubbles","Sexbunny","Madcow","Zancor","Shifteye Wizardbrownhood","Big Head Grog","Triple Vibe Tribe","Microfriend","Aphex Twink","Frowny-face Owlhead","Curlew Plurple","Flappy Mammal","Bumbo Ellaflapper","Partylicker","Hippie Cateater","Noodles","Snub-nose Blueboy","Bork","Green Tongue Two-face","Happybird Wagglebeak","Artsy Lizard","Sidesmile Sweetie","Catwoman","Big Eyes","Bloodboy","Brown Hoodie Spirt","Oneeye Trouser Snake","Blobby Ghost","Sonarboy Purple Snurple","Crackhead Birdface","Blackbird","Chiller Bat","80s Reptalien","Bushbaby","Troggie","Skullhoodie Red","Flap-cheeked Dragonoid","Pink Worm Cutiepie","Flowerface Downeyes","Doggy Kisses","Froggy Stuffy","Maskman","Greenwizard Blackhood","Batear Frogman","Cat Trekkie Grey","Bigdog Spikemaster","Chameleon","Angry Chickensnatch","Croc","Blubbler","Cyberpunk Daddy","Birdshit Plerper","Pink Weiner","Man-e-face Pinkie","Yellow Frylax","Rainbow Skull","Batface Blue","Kiwi","Partymonster Funnyman","Armadillo","Onehorned Demonpurple","Pink Elephantasy","Happy Catdancer","Doink Slider Grey","Zorgon Asskicker","Puffy Birdo","Hedlock Garaka","Dragonlancer Greenie","X-zero","Gronk Vengorgon","Eyelicker Hoodie Goodie","Goblin-slayer","Stumphead","Vampeyed Biter Longhair","Toothy Doofus","Sleepybear","Spiritface","Grim Creeper","Dangleface","Antler","Blue-furry Pink Hoodie","Water Buffalo","Island Frogette","Grandpa Shroom","Smokerbird Green","Angrybird Flathead","Wethair Turtleface","Purple-blue Vixen","Tomato","Bugeyed Blueman","Veinface Bulge-eyes","Leafflap Pinko","Turtle Bugler","Smileeyes Surfhead","Brainiac Monsterboy","Green Blubber Blobber","Green Slime One Eye Smiler","Snake-bird","Goof-frog Greenie","Rainbow Myst","Green Reaper","Snorf Licker","Wildboy","Brain Gobbler","Puffybird White","Laughing Cloud","Demonic Gunner","Green Brainiac","Zoodle","Warthog","Robochomper","Goodfriend Furry","Green Twink","Zagnut","Furfaller","Pitfighter","Ratbear","Psychotron","Bonebat Trapper","Gobbler","Zubladoid","Firefucker","Green Gremlin","Flower Cutie","Pinbeak","Blue Butt-cheese","Lil Burn","Blue Worm Cutie","Lil Snarf","Green Beaker","Axe Daddy","Spacefox Jr","Dinokiller Greenie","Blimper Shroom","Milkman","Grape Quaker","Lovehead","Antler Dragon"];
+
+  const grid      = document.getElementById('grid');
+  const searchEl  = document.getElementById('search');
+  const saleBtn   = document.getElementById('sale-btn');
+  let   saleOnly  = false;
+  const countEl   = document.getElementById('count');
+  const noResults = document.getElementById('no-results');
+
+  for (let i = 1; i <= TOTAL; i++) {
+    const name = NAMES[i] || '';
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.id = i;
+    card.innerHTML = `
+      <div class="img-wrap">
+        <img alt="Hedz #${i}" data-src="${IMG_BASE}/${i}.png">
+        <div class="card-skeleton"></div>
+        <div class="card-img-fallback">#${i}</div>
+        <div class="card-overlay">VIEW ↗</div>
+      </div>
+      <div class="card-info">
+        <div class="token-id">#${i}</div>
+        <div class="token-name">${name}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      window.open(`https://etherscan.io/nft/${CONTRACT}/${i}`, '_blank');
+    });
+    grid.insertBefore(card, noResults);
+  }
+
+  updateCount();
+
+  // Lazy-load images — GCS primary, Rarible IPFS fallback
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const card = entry.target;
+      const img  = card.querySelector('img');
+      io.unobserve(card);
+      if (!img.dataset.src) return;
+      const id   = card.dataset.id;
+      const name = NAMES[id] || '';
+      img.onload = () => img.classList.add('loaded');
+      img.onerror = () => {
+        if (!img.dataset.triedRarible && name) {
+          img.dataset.triedRarible = '1';
+          img.src = `${RARIBLE_IMG}/${nameToSlug(name)}.png`;
+        } else {
+          img.classList.add('error');
+        }
+      };
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+  }, { rootMargin: '300px' });
+
+  document.querySelectorAll('.card').forEach(c => io.observe(c));
+
+  searchEl.addEventListener('input', applyFilters);
+
+  saleBtn.addEventListener('click', () => {
+    saleOnly = !saleOnly;
+    saleBtn.classList.toggle('active', saleOnly);
+    applyFilters();
+  });
+
+  function applyFilters() {
+    const q = searchEl.value.trim().toLowerCase();
+    document.querySelectorAll('.card').forEach(card => filterCard(card, q));
+    updateCount();
+  }
+
+  function filterCard(card, q) {
+    const id   = card.dataset.id;
+    const name = NAMES[id]?.toLowerCase() || '';
+    const matchSearch = !q || name.includes(q) || `#${id}`.includes(q);
+    const matchSale   = !saleOnly || card.classList.contains('listed');
+    card.classList.toggle('hidden', !matchSearch || !matchSale);
+  }
+
+  function updateCount() {
+    const visible = document.querySelectorAll('.card:not(.hidden)').length;
+    countEl.textContent = `${visible.toLocaleString()} of ${TOTAL.toLocaleString()}`;
+    noResults.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  // ── Marketplace listings (baked in by update_listings.py) ─────────────
+  const listingStatusEl = document.getElementById('listing-status');
+
+  function applyListings() {
+    const ids = Object.keys(LISTINGS);
+    listingStatusEl.textContent = ids.length > 0 ? `${ids.length} listed` : '';
+    for (const [id, listing] of Object.entries(LISTINGS)) {
+      const card = document.querySelector(`.card[data-id="${id}"]`);
+      if (!card) continue;
+      card.classList.add('listed');
+      const imgWrap = card.querySelector('.img-wrap');
+      if (imgWrap.querySelector('.listing-badge')) continue;
+      const badge = document.createElement('div');
+      badge.className = 'listing-badge';
+      badge.innerHTML = `
+        <img class="mkt-icon" src="${listing.mktIcon}" alt="${listing.mktName}"
+             onerror="this.style.display='none'">
+        <span>${listing.price.toFixed(3)} ${listing.symbol}</span>
+      `;
+      imgWrap.appendChild(badge);
+    }
+    if (saleOnly) applyFilters();
+  }
+
+  applyListings();
+</script>
+
+</body>
+</html>
